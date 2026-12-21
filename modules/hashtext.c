@@ -353,12 +353,38 @@ static PyMethodDef methods[] = {
 	{ NULL }
 };
 
+PyDoc_STRVAR(mod_doc, "String hash functions");
+
+#ifdef Py_TARGET_ABI3T
+
+PyABIInfo_VAR(abi_info);
+
+static PySlot slots[] = {
+    PySlot_STATIC_DATA(Py_mod_name, "_chashtext"),
+    PySlot_STATIC_DATA(Py_mod_doc, mod_doc),
+    PySlot_STATIC_DATA(Py_mod_methods, methods),
+    PySlot_STATIC_DATA(Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED),
+    PySlot_STATIC_DATA(Py_mod_gil, Py_MOD_GIL_NOT_USED),
+    PySlot_STATIC_DATA(Py_mod_abi, &abi_info),
+    PySlot_END
+};
+
+PyMODEXPORT_FUNC PyModExport__chashtext(void)
+{
+	if (PyABIInfo_Check(&abi_info, "_chashtext") < 0) {
+		return NULL;
+	}
+	return slots;
+}
+
+#else
+
 static PyModuleDef_Slot slots[] = {{0, NULL}};
 
 static struct PyModuleDef module = {
 	PyModuleDef_HEAD_INIT,
 	.m_name = "_chashtext",
-	.m_doc = "String hash functions",
+	.m_doc = mod_doc,
 	.m_size = 0,
 	.m_methods = methods,
 	.m_slots = slots
@@ -369,3 +395,4 @@ PyMODINIT_FUNC PyInit__chashtext(void)
 	return PyModuleDef_Init(&module);
 }
 
+#endif
