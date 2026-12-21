@@ -7,7 +7,7 @@ from setuptools import Extension, setup, __version__ as st_version
 import sys
 import sysconfig
 
-FT = sysconfig.get_config_var("Py_GIL_DISABLED"):
+FT = sysconfig.get_config_var("Py_GIL_DISABLED")
 
 if FT and sys.version_info >= (3, 15):
     MACROS = [('Py_TARGET_ABI3T', '0x030f0000')]
