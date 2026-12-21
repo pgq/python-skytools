@@ -1,8 +1,7 @@
 """Setup for skytools module.
 """
 
-from typing import Tuple
-from setuptools import Extension, setup, __version__ as st_version
+from setuptools import Extension, setup
 
 import sys
 import sysconfig
@@ -16,8 +15,8 @@ elif FT:
     MACROS = []
     LIMITED_API = None
 else:
-    LIMITED_API = "cp310"
     MACROS = [('Py_LIMITED_API', '0x030a0000')]
+    LIMITED_API = "cp310"
 
 setup(
     ext_modules = [
