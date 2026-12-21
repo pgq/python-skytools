@@ -149,6 +149,8 @@ jobs:
       - uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
         env:
           CIBW_ARCHS: "${{matrix.sys.archs}}"
+          # abi3audit does not support abi3t yet
+          CIBW_AUDIT_COMMAND: ""
       - name: "Check"
         shell: bash
         run: |
