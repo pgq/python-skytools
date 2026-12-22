@@ -752,7 +752,7 @@ static PyModuleDef_Slot slots[] = {
 
 PyABIInfo_VAR(abi_info);
 
-static PySlot slots[] = {
+static PySlot mod_slots[] = {
     PySlot_STATIC_DATA(Py_mod_name, "_cquoting"),
     PySlot_STATIC_DATA(Py_mod_doc, mod_doc),
     PySlot_STATIC_DATA(Py_mod_methods, methods),
@@ -767,7 +767,7 @@ PyMODEXPORT_FUNC PyModExport__cquoting(void)
 	if (PyABIInfo_Check(&abi_info, "_cquoting") < 0) {
 		return NULL;
 	}
-	return slots;
+	return mod_slots;
 }
 
 #else
