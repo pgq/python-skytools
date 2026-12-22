@@ -387,6 +387,13 @@ PyMODEXPORT_FUNC PyModExport__chashtext(void)
 	return mod_slots;
 }
 
+/* workaround for setuptools bug */
+PyMODINIT_FUNC PyInit__chashtext(void)
+{
+	PyErr_SetString(PyExc_SystemError, "PyInit not supported");
+	return NULL;
+}
+
 #else
 
 static struct PyModuleDef module = {
