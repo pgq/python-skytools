@@ -152,7 +152,7 @@ jobs:
           CIBW_ARCHS: "${{matrix.sys.archs}}"
           # abi3audit does not support abi3t yet
           CIBW_AUDIT_COMMAND: ""
-          CIBW_SKIP: "cp315t-win*"
+          CIBW_SKIP: "cp315-win*"
       - name: "Check"
         shell: bash
         run: |
