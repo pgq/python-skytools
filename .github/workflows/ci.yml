@@ -40,8 +40,9 @@ jobs:
       matrix:
         test:
           - {os: "ubuntu-latest", osname: "Linux", PY: "3.10", TOXENV: "py310", arch: "x64"}
-          - {os: "ubuntu-latest", osname: "Linux", PY: "3.13", TOXENV: "py313", arch: "x64"}
           - {os: "ubuntu-latest", osname: "Linux", PY: "3.14", TOXENV: "py314", arch: "x64"}
+          - {os: "ubuntu-latest", osname: "Linux", PY: "3.15", TOXENV: "py315", arch: "x64"}
+          - {os: "ubuntu-latest", osname: "Linux", PY: "3.15t", TOXENV: "py315t", arch: "x64"}
           - {os: "macos-latest", osname: "MacOS", PY: "3.12", TOXENV: "py312", arch: "x64"}
           - {os: "macos-latest", osname: "MacOS", PY: "3.14", TOXENV: "py314", arch: "arm64"}
           - {os: "windows-latest", osname: "Windows", PY: "3.13", TOXENV: "py313", arch: "x64"}
@@ -73,7 +74,7 @@ jobs:
       matrix:
         test:
           - {PY: "3.10", PG: "16", TOXENV: "py310"}
-          - {PY: "3.14", PG: "18", TOXENV: "py314"}
+          - {PY: "3.15", PG: "18", TOXENV: "py315"}
           #- {PY: "pypy3.9", PG: "15", TOXENV: "pypy39"}
           #- {PY: "pypy3.10", PG: "15", TOXENV: "pypy310"}
     steps:
@@ -146,9 +147,11 @@ jobs:
           - {os: "windows-latest", name: "Windows", archs: "auto"}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pypa/cibuildwheel@4726cd35bb13f7bde50cf2761f2499ac7b3aa32c # v4.1.1
+      - uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
         env:
           CIBW_ARCHS: "${{matrix.sys.archs}}"
+          # abi3audit does not support abi3t yet
+          CIBW_AUDIT_COMMAND: ""
       - name: "Check"
         shell: bash
         run: |
