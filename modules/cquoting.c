@@ -738,6 +738,16 @@ static PyMethodDef methods[] = {
 
 PyDoc_STRVAR(mod_doc, "fast quoting for skytools");
 
+static PyModuleDef_Slot slots[] = {
+#ifdef Py_mod_multiple_interpreters
+	{Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},
+#endif
+#ifdef Py_mod_gil
+	{Py_mod_gil, Py_MOD_GIL_NOT_USED},
+#endif
+	{0, NULL}
+};
+
 #ifdef Py_TARGET_ABI3T
 
 PyABIInfo_VAR(abi_info);
@@ -746,9 +756,9 @@ static PySlot slots[] = {
     PySlot_STATIC_DATA(Py_mod_name, "_cquoting"),
     PySlot_STATIC_DATA(Py_mod_doc, mod_doc),
     PySlot_STATIC_DATA(Py_mod_methods, methods),
-    PySlot_STATIC_DATA(Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED),
-    PySlot_STATIC_DATA(Py_mod_gil, Py_MOD_GIL_NOT_USED),
+    PySlot_STATIC_DATA(Py_mod_slots, slots),
     PySlot_STATIC_DATA(Py_mod_abi, &abi_info),
+    PySlot_SIZE(Py_mod_state_size, 0),
     PySlot_END
 };
 
@@ -761,8 +771,6 @@ PyMODEXPORT_FUNC PyModExport__cquoting(void)
 }
 
 #else
-
-static PyModuleDef_Slot slots[] = {{0, NULL}};
 
 static struct PyModuleDef module = {
 	PyModuleDef_HEAD_INIT,
